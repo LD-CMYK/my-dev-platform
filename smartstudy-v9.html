@@ -147,7 +147,7 @@ function checkReady(){
 
 /* ===== API Config ===== */
 function toggleAPI(){var p=$('apiPanel');p.style.display=p.style.display==='none'?'block':'none'}
-var DEFAULT_API={endpoint:'https://api.deepseek.com/v1/chat/completions',key:'sk-47767d7e0fef48fa92aaf21d7216c207',model:'deepseek-chat'};
+var DEFAULT_API={endpoint:'https://api.deepseek.com/v1/chat/completions',key:'',model:'deepseek-chat'};
 function showAPIEdit(){$('apiEditForm').style.display='block';$('apiDisplay').style.display='none'}
 function hideAPIEdit(){$('apiEditForm').style.display='none';$('apiDisplay').style.display='block'}
 function restoreDefaultAPI(){
@@ -161,7 +161,7 @@ function restoreDefaultAPI(){
 function loadAPI(){
   try{
     var e=localStorage.getItem('ss9e')||DEFAULT_API.endpoint;
-    var k=localStorage.getItem('ss9k')||DEFAULT_API.key;
+    var k=localStorage.getItem('ss9k_v2')||DEFAULT_API.key;
     var m=localStorage.getItem('ss9m')||DEFAULT_API.model;
     $('apiEndpoint').value=e;$('apiKey').value=k;$('apiModel').value=m;
     S.llmCfg={endpoint:e,key:k,model:m};S.llm=!!(e&&k&&m);
@@ -177,7 +177,7 @@ function loadAPI(){
 }
 function saveAPI(){
   var e=$('apiEndpoint').value.trim(),k=$('apiKey').value.trim(),m=$('apiModel').value.trim();
-  try{localStorage.setItem('ss9e',e);localStorage.setItem('ss9k',k);localStorage.setItem('ss9m',m)}catch(err){}
+  try{localStorage.setItem('ss9e',e);localStorage.setItem('ss9k_v2',k);localStorage.setItem('ss9m',m)}catch(err){}
   S.llmCfg={endpoint:e,key:k,model:m};S.llm=!!(e&&k&&m);
   $('apiStatus').innerHTML='<span style="color:var(--accent2)">已保存</span>';
   var info=[];
